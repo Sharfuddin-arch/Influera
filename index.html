@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Influera – Influence the World</title>
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #e8e6e3;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== BLACK & GOLD THEME ===== */
+    :root {
+      --gold: #d4a74a;
+      --gold-light: #e8c97a;
+      --gold-dark: #b8923a;
+      --gold-glow: rgba(212, 167, 74, 0.3);
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(212, 167, 74, 0.15);
+    }
+
+    /* ===== VIDEO BACKGROUND ===== */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .video-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.7);
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      position: relative;
+      padding: 80px 5%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeUp 1s ease forwards;
+    }
+    .section-title .gold {
+      color: var(--gold);
+    }
+    .section-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: rgba(232, 230, 227, 0.7);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes slideRight {
+      from {
+        opacity: 0;
+        transform: translateX(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.8) rotate(-3deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes expandWidth {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px var(--gold-glow); }
+      50% { box-shadow: 0 0 50px var(--gold-glow); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ===== WHATSAPP FLOATING BUTTON ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 30px rgba(37, 211, 102, 0.4);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      animation: float 3s ease-in-out infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.15) rotate(-10deg);
+      box-shadow: 0 8px 50px rgba(37, 211, 102, 0.6);
+      color: #fff;
+    }
+    .whatsapp-float .tooltip {
+      position: absolute;
+      right: 75px;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.4s ease;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .whatsapp-float .tooltip::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 8px solid rgba(0, 0, 0, 0.9);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+    }
+    .whatsapp-float:hover .tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .whatsapp-float .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #25D366;
+      animation: pulseRing 2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.4s ease;
+    }
+    header.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .logo img {
+      height: 50px;
+      width: auto;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .logo img:hover {
+      transform: rotate(10deg) scale(1.05);
+      box-shadow: 0 0 30px var(--gold-glow);
+    }
+    .logo .gold {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    nav a {
+      color: rgba(232, 230, 227, 0.8);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+    .hamburger:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .hamburger span {
+      width: 28px;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .mobile-menu-overlay.active { opacity: 1; }
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 85%;
+      max-width: 380px;
+      height: 100vh;
+      background: rgba(10, 10, 10, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      padding: 40px 30px;
+      transition: right 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-color);
+      box-shadow: -10px 0 60px rgba(0, 0, 0, 0.5);
+      overflow-y: auto;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 25px;
+    }
+    .mobile-menu-header .menu-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mobile-menu-header .menu-logo .gold { color: var(--gold); }
+    .mobile-menu-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu-close:hover {
+      background: rgba(212, 167, 74, 0.2);
+      border-color: var(--gold);
+      transform: rotate(90deg);
+    }
+    .mobile-menu-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+    .mobile-menu-links li {
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all 0.4s ease;
+    }
+    .mobile-menu.open .mobile-menu-links li {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-menu.open .mobile-menu-links li:nth-child(1) { transition-delay: 0.05s; }
+    .mobile-menu.open .mobile-menu-links li:nth-child(2) { transition-delay: 0.1s; }
+    .mobile-menu.open .mobile-menu-links li:nth-child(3) { transition-delay: 0.15s; }
+    .mobile-menu.open .mobile-menu-links li:nth-child(4) { transition-delay: 0.2s; }
+    .mobile-menu.open .mobile-menu-links li:nth-child(5) { transition-delay: 0.25s; }
+    .mobile-menu.open .mobile-menu-links li:nth-child(6) { transition-delay: 0.3s; }
+    .mobile-menu-links li a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      color: rgba(232, 230, 227, 0.7);
+      font-size: 1.05rem;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .mobile-menu-links li a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212, 167, 74, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu-links li a:hover {
+      color: #fff;
+      transform: translateX(6px);
+      background: rgba(212, 167, 74, 0.06);
+    }
+    .mobile-menu-links li a:hover::before { opacity: 1; }
+    .mobile-menu-links li a i {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(212, 167, 74, 0.12);
+      color: var(--gold);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .mobile-menu-links li a:hover i {
+      background: rgba(212, 167, 74, 0.2);
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .mobile-menu-links li a .link-arrow {
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+      color: var(--gold);
+    }
+    .mobile-menu-links li a:hover .link-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-menu-footer {
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: auto;
+    }
+    .mobile-menu-footer .social-icons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+    .mobile-menu-footer .social-icons a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(232, 230, 227, 0.5);
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .mobile-menu-footer .social-icons a:hover {
+      background: var(--gold);
+      color: #0a0a0a;
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px var(--gold-glow);
+    }
+    .mobile-menu-footer .menu-contact {
+      text-align: center;
+      margin-top: 14px;
+      color: rgba(232, 230, 227, 0.3);
+      font-size: 0.8rem;
+    }
+    .mobile-menu-footer .menu-contact a {
+      color: var(--gold);
+      transition: color 0.3s ease;
+    }
+    .mobile-menu-footer .menu-contact a:hover { color: var(--gold-light); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+      padding-bottom: 30px;
+    }
+    #hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.2s forwards;
+    }
+    #hero h1 .gold {
+      color: var(--gold);
+    }
+    #hero p {
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      color: rgba(232, 230, 227, 0.8);
+      max-width: 600px;
+      margin: 20px auto 0;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.5s forwards;
+    }
+
+    /* ===== FOUNDER ===== */
+    #founder {
+      min-height: 60vh;
+      text-align: center;
+      padding-top: 20px;
+      padding-bottom: 60px;
+    }
+    .founder-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 800px;
+      width: 100%;
+      opacity: 0;
+      animation: expandWidth 1.2s ease forwards;
+      transform-origin: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(212, 167, 74, 0.05), transparent 60%);
+      pointer-events: none;
+    }
+    .founder-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 20px 60px var(--gold-glow);
+      border-color: var(--gold);
+    }
+    .founder-card .logo-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 167, 74, 0.08);
+      animation: floatSlow 4s ease-in-out infinite;
+      transition: transform 0.4s ease;
+    }
+    .founder-card .logo-circle:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+    .founder-card .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .founder-card .gold-quote {
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-style: italic;
+      color: rgba(232, 230, 227, 0.9);
+      line-height: 1.8;
+      position: relative;
+      padding: 0 20px;
+    }
+    .founder-card .gold-quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      font-family: 'Playfair Display', serif;
+    }
+    .founder-card .gold-quote::after {
+      content: '"';
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      bottom: -40px;
+      right: -5px;
+      font-family: 'Playfair Display', serif;
+    }
+    .founder-card .name {
+      margin-top: 20px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .founder-card .title {
+      font-size: 0.9rem;
+      color: rgba(232, 230, 227, 0.5);
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      min-height: 100vh;
+      padding-top: 40px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+    .service-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 45px 30px;
+      min-height: 340px;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      opacity: 0;
+      transform: translateY(60px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: rgba(10, 10, 10, 0.7);
+      cursor: pointer;
+      border: 1px solid transparent;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.5);
+      border-radius: 24px;
+      z-index: 1;
+      transition: background 0.5s ease;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, transparent, rgba(212, 167, 74, 0.1), transparent);
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .service-card:hover::before { background: rgba(10, 10, 10, 0.3); }
+    .service-card:hover::after { opacity: 1; }
+    .service-card * { position: relative; z-index: 2; }
+    .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .service-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--gold-glow);
+      border-color: var(--gold);
+    }
+    .service-card i {
+      font-size: 3.2rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover i {
+      transform: scale(1.15) rotate(-5deg);
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      transition: color 0.4s ease;
+    }
+    .service-card:hover h3 {
+      color: var(--gold);
+    }
+    .service-card p {
+      color: rgba(232, 230, 227, 0.85);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 450px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+    .service-card .service-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 28px;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-weight: 600;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      transition: all 0.4s;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card .service-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+    .service-card .service-btn:hover::before { left: 100%; }
+    .service-card .service-btn:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 30px var(--gold-glow);
+      background: var(--gold-light);
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery {
+      min-height: 100vh;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-slider {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      background-size: cover;
+      background-position: center;
+    }
+    .gallery-slide.active { opacity: 1; }
+    .gallery-slide .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .gallery-slide .slide-overlay h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease 0.5s;
+    }
+    .gallery-slide.active .slide-overlay h2 {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gallery-slide .slide-overlay p {
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
+      color: rgba(232, 230, 227, 0.8);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease 0.8s;
+    }
+    .gallery-slide.active .slide-overlay p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slider-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-50%) scale(1.1);
+      color: #0a0a0a;
+    }
+    .slider-btn.prev { left: 20px; }
+    .slider-btn.next { right: 20px; }
+    .slider-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+    .slider-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(232, 230, 227, 0.25);
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+    .slider-dots span.active {
+      background: var(--gold);
+      width: 32px;
+      border-radius: 6px;
+    }
+
+    /* ===== CLIENTS ===== */
+    #clients {
+      min-height: 80vh;
+      padding: 80px 5%;
+    }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+    .client-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 30px 25px;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      perspective: 1000px;
+    }
+    .client-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: zoomIn 0.6s ease forwards;
+    }
+    .client-card:hover {
+      transform: translateY(-15px) scale(1.02) rotateY(2deg);
+      border-color: var(--gold);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 40px var(--gold-glow);
+    }
+    .client-card .client-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .client-card:hover .client-logo {
+      transform: scale(1.05) rotate(5deg);
+      border-color: var(--gold);
+    }
+    .client-card .client-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .client-card .client-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .client-card .client-industry {
+      font-size: 0.8rem;
+      color: rgba(232, 230, 227, 0.4);
+      margin-bottom: 12px;
+    }
+    .client-card .client-review {
+      font-size: 0.9rem;
+      color: rgba(232, 230, 227, 0.8);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .client-card .client-review::before {
+      content: '"';
+      font-size: 1.8rem;
+      color: var(--gold);
+      opacity: 0.5;
+      margin-right: 4px;
+    }
+    .client-card .client-review::after {
+      content: '"';
+      font-size: 1.8rem;
+      color: var(--gold);
+      opacity: 0.5;
+      margin-left: 4px;
+    }
+    .client-card .client-stars {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== BANNER ===== */
+    #banner {
+      min-height: 45vh;
+      text-align: center;
+      padding: 70px 5%;
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: rgba(10, 10, 10, 0.4);
+      position: relative;
+    }
+    #banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.2);
+      z-index: 0;
+    }
+    #banner * { position: relative; z-index: 1; }
+    #banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeScale 1s ease 0.3s forwards;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+    #banner .btn-banner {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 45px;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-weight: 600;
+      border-radius: 50px;
+      font-size: 1rem;
+      transition: all 0.4s;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    #banner .btn-banner:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px var(--gold-glow);
+      background: var(--gold-light);
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      min-height: 100vh;
+      padding: 80px 5%;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 1200px;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .contact-form {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px;
+      opacity: 0;
+      animation: slideLeft 1s ease 0.3s forwards;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .contact-form:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px var(--gold-glow);
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #e8e6e3;
+      font-size: 1rem;
+      transition: all 0.4s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: rgba(232, 230, 227, 0.3);
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 30px var(--gold-glow);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .contact-form textarea {
+      height: 130px;
+      resize: vertical;
+    }
+    .contact-form button {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-form button::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+    .contact-form button:hover::before { left: 100%; }
+    .contact-form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px var(--gold-glow);
+      background: var(--gold-light);
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0;
+      animation: slideRight 1s ease 0.5s forwards;
+    }
+    .contact-info .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      padding: 16px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .contact-info .info-item:hover {
+      border-color: var(--gold);
+      transform: translateX(6px);
+      box-shadow: 0 0 30px var(--gold-glow);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .contact-info .info-item i {
+      color: var(--gold);
+      font-size: 1.2rem;
+      width: 28px;
+      transition: transform 0.4s ease;
+    }
+    .contact-info .info-item:hover i {
+      transform: scale(1.2) rotate(-10deg);
+    }
+    .contact-info .info-item p {
+      color: rgba(232, 230, 227, 0.8);
+    }
+    .map-wrapper {
+      grid-column: 1 / -1;
+      margin-top: 20px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      height: 280px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .map-wrapper:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px var(--gold-glow);
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== PRE-FOOTER ===== */
+    #pre-footer {
+      min-height: auto;
+      padding: 50px 5% 30px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+    }
+    .pre-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 35px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .pre-footer-grid h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+    .pre-footer-grid ul {
+      list-style: none;
+    }
+    .pre-footer-grid ul li {
+      margin-bottom: 8px;
+    }
+    .pre-footer-grid ul li a {
+      color: rgba(232, 230, 227, 0.5);
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .pre-footer-grid ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .pre-footer-grid ul li a:hover {
+      color: var(--gold);
+    }
+    .pre-footer-grid ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 18px 5%;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.6);
+    }
+    footer .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    footer .socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s;
+      color: rgba(232, 230, 227, 0.4);
+      border: 1px solid transparent;
+    }
+    footer .socials a:hover {
+      background: var(--gold);
+      color: #0a0a0a;
+      transform: translateY(-4px) rotate(10deg);
+      box-shadow: 0 8px 25px var(--gold-glow);
+      border-color: var(--gold);
+    }
+    footer p {
+      color: rgba(232, 230, 227, 0.3);
+      font-size: 0.8rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .contact-wrapper { grid-template-columns: 1fr; gap: 30px; }
+      .map-wrapper { height: 220px; }
+      .services-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      header { padding: 14px 5%; }
+      .logo { font-size: 1.3rem; }
+      .logo img { height: 40px; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+      .mobile-menu-overlay { display: block; }
+      .services-grid { grid-template-columns: 1fr; gap: 20px; padding: 0 5px; }
+      .service-card { min-height: 280px; padding: 35px 20px; }
+      .service-card i { font-size: 2.6rem; }
+      .service-card h3 { font-size: 1.3rem; }
+      .service-card p { font-size: 0.9rem; }
+      .founder-card { padding: 30px 20px; margin: 0 10px; border-radius: 20px; }
+      .founder-card .logo-circle { width: 90px; height: 90px; }
+      .founder-card .gold-quote { font-size: 0.95rem; }
+      .founder-card .gold-quote::before,
+      .founder-card .gold-quote::after { font-size: 2.5rem; }
+      .founder-card .gold-quote::before { top: -10px; left: 0; }
+      .founder-card .gold-quote::after { bottom: -25px; right: 0; }
+      .pre-footer-grid { grid-template-columns: 1fr 1fr; }
+      .slider-btn { width: 40px; height: 40px; font-size: 1rem; }
+      .slider-btn.prev { left: 10px; }
+      .slider-btn.next { right: 10px; }
+      #banner { padding: 50px 5%; min-height: 35vh; }
+      .contact-form { padding: 24px; margin: 0 5px; }
+      .contact-info .info-item { padding: 12px 16px; }
+      #hero { padding-bottom: 10px; min-height: 90vh; }
+      #founder { padding-top: 10px; padding-bottom: 30px; min-height: 50vh; }
+      .whatsapp-float { width: 50px; height: 50px; font-size: 1.8rem; bottom: 16px; right: 16px; }
+      .whatsapp-float .tooltip { display: none; }
+      .clients-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .client-card { padding: 20px 16px; }
+      .client-card .client-logo { width: 60px; height: 60px; }
+      .client-card .client-name { font-size: 1rem; }
+      .client-card .client-review { font-size: 0.8rem; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 50px 4%; min-height: auto; }
+      #hero { min-height: 100vh; padding-top: 70px; padding-bottom: 0; }
+      #hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+      .pre-footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .gallery-slider { height: 60vh; }
+      .service-card { min-height: 240px; padding: 25px 16px; }
+      .service-card h3 { font-size: 1.1rem; }
+      .service-card i { font-size: 2.2rem; }
+      .founder-card { padding: 20px 14px; }
+      .founder-card .logo-circle { width: 75px; height: 75px; }
+      .founder-card .gold-quote { font-size: 0.9rem; }
+      #banner h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+      #banner .btn-banner { padding: 12px 30px; font-size: 0.9rem; }
+      .contact-form { padding: 18px; }
+      .contact-form input,
+      .contact-form textarea { padding: 10px 14px; font-size: 0.9rem; }
+      .contact-info .info-item { padding: 10px 14px; font-size: 0.9rem; }
+      .whatsapp-float { width: 44px; height: 44px; font-size: 1.5rem; bottom: 12px; right: 12px; }
+      .mobile-menu { width: 92%; max-width: 100%; padding: 25px 16px; }
+      .clients-grid { grid-template-columns: 1fr; gap: 16px; }
+      .client-card { padding: 18px 14px; }
+    }
+    @media (max-width: 360px) {
+      .logo { font-size: 1.1rem; }
+      .logo img { height: 34px; }
+      .service-card { min-height: 200px; padding: 20px 12px; }
+      .service-card h3 { font-size: 1rem; }
+      .service-card i { font-size: 1.8rem; margin-bottom: 10px; }
+      .service-card p { font-size: 0.8rem; }
+      .service-card .service-btn { padding: 6px 18px; font-size: 0.8rem; margin-top: 10px; }
+      .founder-card .logo-circle { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== VIDEO BACKGROUND ===== -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="video/bg2.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+  <a href="https://wa.me/923332223878?text=Hello%20Influera!%20I%20would%20like%20to%20know%20more%20about%20your%20services." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <span class="pulse-ring"></span>
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip">Chat with us!</span>
+  </a>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="logo">
+      <img src="pictures/logo1.png" alt="Influera Logo" />
+      Influ<span class="gold">era</span>
+    </div>
+    <nav id="nav">
+      <a href="#hero">Home</a>
+      <a href="#founder">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE MENU ===== -->
+  <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="menu-logo">Influ<span class="gold">era</span></div>
+      <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="#hero"><i class="fas fa-home"></i><span class="link-text">Home</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+      <li><a href="#founder"><i class="fas fa-user-tie"></i><span class="link-text">About</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+      <li><a href="#services"><i class="fas fa-concierge-bell"></i><span class="link-text">Services</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+      <li><a href="#gallery"><i class="fas fa-images"></i><span class="link-text">Gallery</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+      <li><a href="#clients"><i class="fas fa-building"></i><span class="link-text">Clients</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+      <li><a href="#contact"><i class="fas fa-envelope"></i><span class="link-text">Contact</span><span class="link-arrow"><i class="fas fa-arrow-right"></i></span></a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="menu-contact">
+        <a href="tel:+923332223878">+92 333 2223878</a> &bull;
+        <a href="mailto:info@influera.com">info@influera.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <h1>Influence <span class="gold">the World</span></h1>
+    <p>We craft compelling brand stories through influencer marketing, social media ads, and creative content that captivates audiences.</p>
+  </section>
+
+  <!-- ===== FOUNDER ===== -->
+  <section id="founder">
+    <div class="founder-card">
+      <div class="logo-circle"><img src="pictures/logo1.png" alt="Influera Logo" /></div>
+      <div class="gold-quote">In a world of noise, authentic storytelling is the only signal that matters. At Influera, we don't just create content — we build movements that connect brands with hearts and minds.</div>
+      <div class="name">Khizer</div>
+      <div class="title">Founder &amp; Creative Director</div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <h2 class="section-title">Our <span class="gold">Services</span></h2>
+    <p class="section-subtitle">Crafted to amplify your brand's voice and drive real engagement.</p>
+    <div class="services-grid">
+      <div class="service-card" data-delay="0" style="background-image: url('pictures/infl.jpg');">
+        <i class="fas fa-users"></i>
+        <h3>Influencer Marketing</h3>
+        <p>Connect with the right voices to authentically tell your story and reach millions of engaged followers.</p>
+        <a href="#contact" class="service-btn">Book a Service</a>
+      </div>
+      <div class="service-card" data-delay="100" style="background-image: url('pictures/ads.jpg');">
+        <i class="fas fa-ad"></i>
+        <h3>Social Media Ads</h3>
+        <p>Data-driven, high-converting ad campaigns across all platforms to maximize your ROI and brand visibility.</p>
+        <a href="#contact" class="service-btn">Book a Service</a>
+      </div>
+      <div class="service-card" data-delay="200" style="background-image: url('pictures/cont.jpg');">
+        <i class="fas fa-video"></i>
+        <h3>Content Creation</h3>
+        <p>From viral short-form videos to cinematic brand stories — we create content that stops the scroll.</p>
+        <a href="#contact" class="service-btn">Book a Service</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="gallery-slider" id="gallerySlider">
+      <div class="gallery-slide active" style="background-image: url('pictures/sl1.jpg');">
+        <div class="slide-overlay"><h2>Visual Storytelling</h2><p>Premium content that resonates</p></div>
+      </div>
+      <div class="gallery-slide" style="background-image: url('pictures/sl2.jpg');">
+        <div class="slide-overlay"><h2>Campaign Magic</h2><p>Influencer collaborations that create buzz</p></div>
+      </div>
+      <div class="gallery-slide" style="background-image: url('pictures/sl3.jpg');">
+        <div class="slide-overlay"><h2>Creative Direction</h2><p>Content that builds brand identity</p></div>
+      </div>
+      <div class="gallery-slide" style="background-image: url('pictures/sl4.jpg');">
+        <div class="slide-overlay"><h2>Social Impact</h2><p>Campaigns that move markets</p></div>
+      </div>
+      <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== CLIENTS ===== -->
+  <section id="clients">
+    <h2 class="section-title">Companies &amp; Industries <span class="gold">We've Worked With</span></h2>
+    <p class="section-subtitle">Real feedback from partners who trusted us to elevate their brand.</p>
+    <div class="clients-grid">
+      <div class="client-card" data-delay="0">
+        <div class="client-logo"><img src="pictures/logo1.png" alt="TechNova" /></div>
+        <div class="client-name">TechNova</div>
+        <div class="client-industry">Technology</div>
+        <div class="client-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="client-review">Influera took our brand from zero to hero. Their influencer campaigns drove 5x our usual engagement!</div>
+      </div>
+      <div class="client-card" data-delay="100">
+        <div class="client-logo"><img src="pictures/logo1.png" alt="Bloom Cosmetics" /></div>
+        <div class="client-name">Bloom Cosmetics</div>
+        <div class="client-industry">Beauty</div>
+        <div class="client-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="client-review">The content created by Influera was pure art. Our social media presence has never looked better.</div>
+      </div>
+      <div class="client-card" data-delay="200">
+        <div class="client-logo"><img src="pictures/logo1.png" alt="FitFusion" /></div>
+        <div class="client-name">FitFusion</div>
+        <div class="client-industry">Health &amp; Fitness</div>
+        <div class="client-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="client-review">Influera's ad strategies doubled our conversions in just 4 weeks. Absolutely game-changing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BANNER ===== -->
+  <section id="banner" style="background-image: url('pictures/banner.png');">
+    <h2>Amplify Your Brand with <span class="gold">Influera</span></h2>
+    <a href="#contact" class="btn-banner">Get a Free Consultation</a>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2 class="section-title">Contact <span class="gold">Us</span></h2>
+    <p class="section-subtitle">Ready to make an impact? Let's create something extraordinary together.</p>
+    <div class="contact-wrapper">
+      <div class="contact-form">
+        <form id="contactForm">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <input type="tel" placeholder="Your Phone" />
+          <textarea placeholder="Your Message..." required></textarea>
+          <button type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div class="info-item"><i class="fas fa-phone"></i><p>+92 333 2223878</p></div>
+        <div class="info-item"><i class="fas fa-envelope"></i><p>info@influera.com</p></div>
+        <div class="info-item"><i class="fas fa-map-marker-alt"></i><p>Lahore, Pakistan</p></div>
+        <div class="info-item"><i class="fas fa-clock"></i><p>Mon - Sat: 9:00 AM - 6:00 PM</p></div>
+      </div>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d217481.78353123537!2d74.16545732470047!3d31.483545700000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107e9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Pakistan!5e0!3m2!1sen!2s!4v1710000000000" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRE-FOOTER ===== -->
+  <section id="pre-footer">
+    <div class="pre-footer-grid">
+      <div><h4>Quick Links</h4><ul><li><a href="#hero">Home</a></li><li><a href="#founder">About</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#clients">Clients</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Influencer Marketing</a></li><li><a href="#services">Social Media Ads</a></li><li><a href="#services">Content Creation</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="#clients">Technology</a></li><li><a href="#clients">Beauty</a></li><li><a href="#clients">Health &amp; Fitness</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+923332223878">+92 333 2223878</a></li><li><a href="mailto:info@influera.com">info@influera.com</a></li><li>Lahore, Pakistan</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p>&copy; 2026 Influera. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Hamburger Menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+    function openMobileMenu() {
+      hamburger.classList.add('active');
+      mobileMenu.classList.add('open');
+      mobileOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', openMobileMenu);
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Header Scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Services Scroll Animation
+    const serviceCards = document.querySelectorAll('.service-card');
+    const revealServices = () => {
+      serviceCards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const delay = parseInt(card.dataset.delay) || 0;
+        if (rect.top < window.innerHeight - 80) {
+          setTimeout(() => card.classList.add('visible'), delay);
+        }
+      });
+    };
+    window.addEventListener('scroll', revealServices);
+    window.addEventListener('load', revealServices);
+
+    // Clients Scroll Animation
+    const clientCards = document.querySelectorAll('.client-card');
+    const revealClients = () => {
+      clientCards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const delay = parseInt(card.dataset.delay) || 0;
+        if (rect.top < window.innerHeight - 80) {
+          setTimeout(() => card.classList.add('visible'), delay);
+        }
+      });
+    };
+    window.addEventListener('scroll', revealClients);
+    window.addEventListener('load', revealClients);
+
+    // Gallery Slider
+    const slides = document.querySelectorAll('.gallery-slide');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+    let slideInterval;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = dotsContainer.querySelectorAll('span');
+
+    function goToSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', () => { nextSlide();
+      resetInterval(); });
+    document.getElementById('prevSlide').addEventListener('click', () => { prevSlide();
+      resetInterval(); });
+
+    function resetInterval() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+    slideInterval = setInterval(nextSlide, 5000);
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      this.reset();
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // 3D Tilt Effect (Gold edition - subtle)
+    document.querySelectorAll('.service-card, .client-card, .founder-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 30;
+        const rotateY = (centerX - x) / 30;
+        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1200px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    console.log('🚀 Influera website loaded successfully!');
+  </script>
+</body>
+</html>
